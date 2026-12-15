@@ -32,7 +32,7 @@ $inputClass = 'block w-full rounded-lg border border-gray-300 bg-white px-3 py-2
         </div>
     </div>
     <div class="flex justify-end border-t border-gray-200 bg-gray-50/60 px-5 py-4 sm:px-6">
-        <button class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-800" type="submit">
+        <button class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white " type="submit">
             <i class="fa-solid fa-key text-xs"></i> Simpan Password
         </button>
     </div>

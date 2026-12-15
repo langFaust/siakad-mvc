@@ -2,15 +2,27 @@
 
 $errors = flash('errors') ?? [];
 $statuses = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
+$isDetail = $selectedJadwal !== null;
 
-$inputClass = 'block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-primary-900 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
-$labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
 $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-primary-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 ?>
-<div class="mb-6">
-    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Akademik</span>
-    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-primary-900">Absensi Siswa</h1>
-    <p class="mt-1 text-sm text-gray-500">Pilih jadwal dan tanggal, lalu tandai kehadiran siswa.</p>
+<div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Akademik</span>
+        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-primary-900">Absensi Siswa</h1>
+        <p class="mt-1 text-sm text-gray-500">
+            <?= $isDetail
+                ? 'Tandai kehadiran siswa, lalu simpan absensi.'
+                : 'Pilih jadwal mengajar hari ini atau jadwal terdekat, lalu masuk ke halaman absensinya.' ?>
+        </p>
+    </div>
+    <?php if ($isDetail): ?>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="<?= e(url('guru/absensi')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 text-sm font-medium text-gray-600 transition-colors   ">
+                <i class="fa-solid fa-arrow-left text-xs"></i> Kembali ke daftar jadwal
+            </a>
+        </div>
+    <?php endif; ?>
 </div>
 
 <?php if ($errors !== []): ?>
@@ -20,40 +32,58 @@ $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.
     </div>
 <?php endif; ?>
 
-<div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
-    <div class="flex items-center gap-2 border-b border-gray-200 px-5 py-4 text-sm font-semibold text-primary-900">
-        <i class="fa-solid fa-filter text-xs text-gray-400"></i>
-        <span>Pilih Jadwal &amp; Tanggal</span>
-    </div>
-    <form method="get" action="<?= e(url('guru/absensi')) ?>" class="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-6">
-            <label class="<?= $labelClass ?>" for="jadwal">Jadwal Mengajar</label>
-            <select class="<?= $inputClass ?>" id="jadwal" name="jadwal" required>
-                <option value="">-- Pilih jadwal --</option>
-                <?php foreach ($jadwalOptions as $id => $label): ?>
-                    <option value="<?= (int) $id ?>" <?= selected_if($selectedId, $id) ?>><?= e($label) ?></option>
-                <?php endforeach; ?>
-            </select>
+<?php if (!$isDetail): ?>
+    <?php if ($cardGroups === []): ?>
+        <div class="rounded-xl border border-gray-200 bg-white px-5 py-16 shadow-card">
+            <div class="flex flex-col items-center gap-2 text-center text-sm text-gray-400">
+                <i class="fa-solid fa-clock text-2xl"></i>
+                Belum ada jadwal mengajar yang dapat diisi absensinya.
+            </div>
         </div>
-        <div class="lg:col-span-4">
-            <label class="<?= $labelClass ?>" for="tanggal">Tanggal</label>
-            <input type="date" class="<?= $inputClass ?>" id="tanggal" name="tanggal" value="<?= e($tanggal) ?>" required>
-        </div>
-        <div class="lg:col-span-2">
-            <button class="inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">
-                <i class="fa-solid fa-magnifying-glass text-xs"></i> Tampilkan
-            </button>
-        </div>
-    </form>
-</div>
+    <?php else: ?>
+        <div class="space-y-7">
+            <?php foreach ($cardGroups as $group): ?>
+                <?php $isToday = (bool) $group['is_today']; ?>
+                <section>
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-sm font-semibold text-primary-900"><?= e($group['label']) ?></h2>
+                            <span class="text-xs text-gray-400"><?= e($group['hari']) ?>, <?= e(format_date($group['tanggal'])) ?></span>
+                        </div>
+                    </div>
 
-<?php if ($selectedJadwal === null): ?>
-    <div class="rounded-xl border border-gray-200 bg-white px-5 py-16 shadow-card">
-        <div class="flex flex-col items-center gap-2 text-center text-sm text-gray-400">
-            <i class="fa-solid fa-clipboard-user text-2xl"></i>
-            Pilih jadwal dan tanggal terlebih dahulu untuk mengisi absensi.
+                    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                        <?php foreach ($group['items'] as $item): ?>
+                            <?php $detailUrl = url('guru/absensi?jadwal=' . (int) $item['id'] . '&tanggal=' . $item['tanggal_absensi']); ?>
+                            <div class="flex flex-col gap-3 rounded-xl border p-4 shadow-card <?= $isToday ? 'border-emerald-600 bg-emerald-600' : 'border-gray-200 bg-white' ?>">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold <?= $isToday ? 'text-white' : 'text-primary-900' ?>"><?= e($item['nama_mapel'] ?? '-') ?></p>
+                                    <p class="mt-0.5 text-xs <?= $isToday ? 'text-emerald-50' : 'text-gray-500' ?>"><?= e($item['nama_kelas'] ?? '-') ?></p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs <?= $isToday ? 'text-emerald-50' : 'text-gray-500' ?>">
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-clock text-[11px] <?= $isToday ? 'text-emerald-100' : 'text-gray-400' ?>"></i>
+                                        <span class="tabular-nums"><?= e(substr((string) $item['jam_masuk'], 0, 5)) ?>&ndash;<?= e(substr((string) $item['jam_keluar'], 0, 5)) ?></span>
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-calendar text-[11px] <?= $isToday ? 'text-emerald-100' : 'text-gray-400' ?>"></i>
+                                        <?= e($group['hari']) ?>
+                                    </span>
+                                </div>
+                                <div class="mt-auto flex justify-center pt-1">
+                                    <a href="<?= e($detailUrl) ?>"
+                                       class="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 <?= $isToday ? 'bg-white text-emerald-700  focus:ring-white focus:ring-offset-emerald-600' : 'bg-primary text-white  focus:ring-primary focus:ring-offset-white' ?>">
+                                        Isi Absensi
+                                    </a>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endforeach; ?>
         </div>
-    </div>
+    <?php endif; ?>
+
 <?php else: ?>
     <form method="post" action="<?= e(url('guru/absensi/simpan')) ?>" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
         <?= csrf_field() ?>
@@ -69,7 +99,7 @@ $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.
                     <span class="font-normal text-gray-400">&middot;</span> <?= e(format_date($tanggal)) ?>
                 </span>
             </span>
-            <span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-100"><?= count($siswa) ?> siswa</span>
+            <span><?= count($siswa) ?> siswa</span>
         </div>
 
         <div class="overflow-x-auto">
@@ -103,10 +133,10 @@ $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.
                         $status = $row['status'] ?? 'Hadir';
                         $rekapSiswa = $rekap[$nis] ?? [];
                         ?>
-                        <tr class="transition-colors hover:bg-gray-50/70">
+                        <tr class="transition-colors ">
                             <td class="px-5 py-3 text-gray-500"><?= $index + 1 ?></td>
                             <td class="px-5 py-3">
-                                <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= e($nis) ?></span>
+                                <span><?= e($nis) ?></span>
                             </td>
                             <td class="px-5 py-3 font-medium text-primary-900"><?= e($murid['nama']) ?></td>
                             <td class="px-5 py-3">
@@ -128,10 +158,10 @@ $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.
                             </td>
                             <td class="whitespace-nowrap px-5 py-3">
                                 <div class="flex items-center justify-center gap-1">
-                                    <span class="inline-flex items-center rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-100"><?= (int) ($rekapSiswa['Hadir'] ?? 0) ?></span>
-                                    <span class="inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-inset ring-amber-100"><?= (int) ($rekapSiswa['Izin'] ?? 0) ?></span>
-                                    <span class="inline-flex items-center rounded-md bg-primary-50 px-1.5 py-0.5 text-[11px] font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= (int) ($rekapSiswa['Sakit'] ?? 0) ?></span>
-                                    <span class="inline-flex items-center rounded-md bg-red-50 px-1.5 py-0.5 text-[11px] font-medium text-red-700 ring-1 ring-inset ring-red-100"><?= (int) ($rekapSiswa['Alpa'] ?? 0) ?></span>
+                                    <span><?= (int) ($rekapSiswa['Hadir'] ?? 0) ?></span>
+                                    <span><?= (int) ($rekapSiswa['Izin'] ?? 0) ?></span>
+                                    <span><?= (int) ($rekapSiswa['Sakit'] ?? 0) ?></span>
+                                    <span><?= (int) ($rekapSiswa['Alpa'] ?? 0) ?></span>
                                 </div>
                             </td>
                         </tr>
@@ -142,7 +172,7 @@ $cellInput = 'block w-full rounded-md border border-gray-300 bg-white px-2 py-1.
 
         <div class="flex flex-col gap-3 border-t border-gray-200 bg-gray-50/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <small class="text-xs text-gray-500">Rekap: H = Hadir, I = Izin, S = Sakit, A = Alpa.</small>
-            <button class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">
+            <button class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">
                 <i class="fa-solid fa-floppy-disk text-xs"></i> Simpan Absensi
             </button>
         </div>

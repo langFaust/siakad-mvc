@@ -4,7 +4,7 @@
         <h1 class="mt-1 text-2xl font-semibold tracking-tight text-primary-900">Rekap Nilai Kelas</h1>
         <p class="mt-1 text-sm text-gray-500">Lihat kelengkapan nilai seluruh siswa pada kelas dan mata pelajaran yang Anda ajar.</p>
     </div>
-    <a href="<?= e(url('guru/nilai')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800">
+    <a href="<?= e(url('guru/nilai')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors ">
         <i class="fa-solid fa-pen-to-square text-xs"></i> Input Nilai
     </a>
 </div>
@@ -28,7 +28,7 @@
                 <?php endforeach; ?>
             </select>
         </div>
-        <button class="inline-flex h-[42px] items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-800" type="submit"><i class="fa-solid fa-filter text-xs"></i> Tampilkan</button>
+        <button class="inline-flex h-[42px] items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white " type="submit"><i class="fa-solid fa-filter text-xs"></i> Tampilkan</button>
     </form>
 </div>
 
@@ -48,7 +48,7 @@
             <span class="text-xs text-gray-500">Bobot <?= e((string) $bobot['tugas']) ?>% / <?= e((string) $bobot['uts']) ?>% / <?= e((string) $bobot['uas']) ?>%</span>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[1000px] text-left text-sm">
+            <table class="w-full min-w-[1100px] text-left text-sm">
                 <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="w-12 px-5 py-3 font-semibold">No</th>
@@ -58,15 +58,16 @@
                         <th class="px-5 py-3 text-center font-semibold">UTS</th>
                         <th class="px-5 py-3 text-center font-semibold">UAS</th>
                         <th class="px-5 py-3 text-center font-semibold">Nilai Akhir</th>
+                        <th class="px-5 py-3 text-center font-semibold">Predikat</th>
                         <th class="px-5 py-3 text-center font-semibold">Status</th>
                         <th class="px-5 py-3 text-center font-semibold">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
-                <?php if ($items === []): ?><tr><td colspan="9" class="px-5 py-12 text-center text-sm text-gray-400">Belum ada siswa atau hasil pencarian tidak ditemukan.</td></tr><?php endif; ?>
+                <?php if ($items === []): ?><tr><td colspan="10" class="px-5 py-12 text-center text-sm text-gray-400">Belum ada siswa atau hasil pencarian tidak ditemukan.</td></tr><?php endif; ?>
                 <?php foreach ($items as $index => $item): ?>
                     <?php $akhir = nilai_akhir($item['nilai_tugas'], $item['nilai_uts'], $item['nilai_uas'], $bobot); ?>
-                    <tr class="transition-colors hover:bg-gray-50/70">
+                    <tr class="transition-colors ">
                         <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                         <td class="px-5 py-3.5 text-xs font-medium text-primary-700"><?= e($item['nis']) ?></td>
                         <td class="px-5 py-3.5 font-medium text-primary-900"><?= e($item['nama']) ?></td>
@@ -74,8 +75,9 @@
                         <td class="px-5 py-3.5 text-center"><?= $item['nilai_uts'] === null ? '-' : e((string) $item['nilai_uts']) ?></td>
                         <td class="px-5 py-3.5 text-center"><?= $item['nilai_uas'] === null ? '-' : e((string) $item['nilai_uas']) ?></td>
                         <td class="px-5 py-3.5 text-center font-semibold"><?= $akhir === null ? '-' : e((string) $akhir) ?></td>
-                        <td class="px-5 py-3.5 text-center"><?php if ($akhir === null): ?><span class="inline-flex rounded-md bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-700">Belum lengkap</span><?php else: ?><span class="inline-flex rounded-md bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">Lengkap</span><?php endif; ?></td>
-                        <td class="px-5 py-3.5 text-center"><a class="text-xs font-semibold text-primary-700 hover:text-primary-900" href="<?= e(url('guru/nilai?jadwal=' . $selectedId . '&semester=' . rawurlencode($selectedSemester) . '&q=' . rawurlencode((string) $item['nis']))) ?>">Edit</a></td>
+                        <td class="px-5 py-3.5 text-center font-semibold"><?= e(predikat($akhir)) ?></td>
+                        <td class="px-5 py-3.5 text-center"><?php if ($akhir === null): ?><span>Belum lengkap</span><?php else: ?><span>Lengkap</span><?php endif; ?></td>
+                        <td class="px-5 py-3.5 text-center"><a class="text-xs font-semibold text-primary-700 " href="<?= e(url('guru/nilai?jadwal=' . $selectedId . '&semester=' . rawurlencode($selectedSemester) . '&q=' . rawurlencode((string) $item['nis']))) ?>">Edit</a></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

@@ -5,7 +5,7 @@
         <p class="mt-1 text-sm text-gray-500">Daftar jadwal pelajaran yang Anda ampu.</p>
     </div>
     <div>
-        <a href="<?= e(url('guru/absensi')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+        <a href="<?= e(url('guru/absensi')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
             <i class="fa-solid fa-clipboard-user text-xs"></i> Isi Absensi
         </a>
     </div>
@@ -20,11 +20,8 @@
            data-day-tab="<?= e($day) ?>"
            class="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors <?= $isActive
                ? 'border-primary bg-primary text-white'
-               : 'border-gray-200 bg-white text-gray-600 hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700' ?>">
+               : 'border-gray-200 bg-white text-gray-600' ?>">
             <span><?= e($day) ?></span>
-            <span data-day-badge class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold <?= $isActive
-                ? 'bg-white/20 text-white'
-                : 'bg-gray-100 text-gray-600' ?>"><?= count($groupedItems[$day] ?? []) ?></span>
         </a>
     <?php endforeach; ?>
 </div>
@@ -37,7 +34,7 @@
                 <i class="fa-solid fa-clock text-xs text-gray-400"></i>
                 <span>Jadwal Hari <?= e($day) ?></span>
             </div>
-            <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= count($dayItems) ?> jadwal</span>
+            <span><?= count($dayItems) ?> jadwal</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-[780px] text-left text-sm">
@@ -50,12 +47,13 @@
                         <th scope="col" class="px-5 py-3 font-semibold">Tahun Ajaran</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Jam</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Siswa</th>
+                        <th scope="col" class="px-5 py-3 text-center font-semibold">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     <?php if ($dayItems === []): ?>
                         <tr>
-                            <td colspan="7" class="px-5 py-12">
+                            <td colspan="8" class="px-5 py-12">
                                 <div class="flex flex-col items-center gap-2 text-center text-sm text-gray-400">
                                     <i class="fa-solid fa-clock text-xl"></i>
                                     Tidak ada jadwal mengajar pada hari <?= e($day) ?>.
@@ -65,11 +63,11 @@
                     <?php endif; ?>
 
                     <?php foreach ($dayItems as $index => $item): ?>
-                        <tr class="transition-colors hover:bg-gray-50/70">
+                        <tr class="transition-colors ">
                             <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                             <td class="px-5 py-3.5 font-medium text-primary-900"><?= e($item['nama_mapel'] ?? '-') ?></td>
                             <td class="px-5 py-3.5">
-                                <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= e($item['nama_kelas'] ?? '-') ?></span>
+                                <span><?= e($item['nama_kelas'] ?? '-') ?></span>
                             </td>
                             <td class="px-5 py-3.5 text-gray-500"><?= e($item['tingkat'] ?? '-') ?></td>
                             <td class="px-5 py-3.5 text-xs text-gray-500"><?= e(($item['tahun_mulai'] ?? '') . '/' . ($item['tahun_selesai'] ?? '')) ?></td>
@@ -77,7 +75,12 @@
                                 <?= e(substr((string) $item['jam_masuk'], 0, 5)) ?>&ndash;<?= e(substr((string) $item['jam_keluar'], 0, 5)) ?>
                             </td>
                             <td class="px-5 py-3.5">
-                                <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-100"><?= (int) ($item['jumlah_siswa'] ?? 0) ?> siswa</span>
+                                <span class="text-xs text-gray-500"><?= (int) ($item['jumlah_siswa'] ?? 0) ?> siswa</span>
+                            </td>
+                            <td class="px-5 py-3.5 text-center">
+                                <a href="<?= e(url('guru/absensi?jadwal=' . (int) $item['id'] . '&tanggal=' . date('Y-m-d'))) ?>" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors   " title="Isi absensi <?= e($item['nama_mapel'] ?? '') ?> - <?= e($item['nama_kelas'] ?? '') ?>" aria-label="Isi absensi <?= e($item['nama_mapel'] ?? '') ?> - <?= e($item['nama_kelas'] ?? '') ?>">
+                                    <i class="fa-solid fa-clipboard-user text-[10px]"></i> Absensi
+                                </a>
                             </td>
                         </tr>
                     <?php endforeach; ?>

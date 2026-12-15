@@ -10,7 +10,7 @@
             <i class="fa-solid fa-file-lines text-xs text-gray-400"></i>
             <span>Daftar Tugas</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= count($items) ?> tugas</span>
+        <span><?= count($items) ?> tugas</span>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full min-w-[880px] text-left text-sm">
@@ -39,7 +39,7 @@
 
                 <?php foreach ($items as $index => $item): ?>
                     <?php $lewat = strtotime((string) $item['tenggat']) < strtotime(date('Y-m-d')); ?>
-                    <tr class="transition-colors hover:bg-gray-50/70">
+                    <tr class="transition-colors ">
                         <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                         <td class="px-5 py-3.5">
                             <p class="font-medium text-primary-900"><?= e($item['judul']) ?></p>
@@ -53,9 +53,9 @@
                         <td class="whitespace-nowrap px-5 py-3.5 text-xs text-gray-500"><?= e(format_date($item['tenggat'])) ?></td>
                         <td class="px-5 py-3.5">
                             <?php if ($lewat): ?>
-                                <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-100">Lewat</span>
+                                <span>Lewat</span>
                             <?php else: ?>
-                                <span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-100">Aktif</span>
+                                <span>Aktif</span>
                             <?php endif; ?>
                         </td>
                     </tr>

@@ -113,6 +113,7 @@ CREATE TABLE `nilai` (
     `nilai_tugas` DECIMAL(5,2) NULL DEFAULT NULL,
     `nilai_uts` DECIMAL(5,2) NULL DEFAULT NULL,
     `nilai_uas` DECIMAL(5,2) NULL DEFAULT NULL,
+    `nilai_rapor` DECIMAL(5,2) NULL DEFAULT NULL,
     `created_at` TIMESTAMP NULL DEFAULT NULL,
     `updated_at` TIMESTAMP NULL DEFAULT NULL,
     PRIMARY KEY (`id`),
@@ -192,7 +193,7 @@ CREATE TABLE `absensi` (
 CREATE TABLE `users` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
-    `email` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NULL DEFAULT NULL,
     `email_verified_at` TIMESTAMP NULL DEFAULT NULL,
     `password` VARCHAR(255) NOT NULL,
     `role` ENUM('admin', 'guru', 'siswa') NOT NULL DEFAULT 'admin',

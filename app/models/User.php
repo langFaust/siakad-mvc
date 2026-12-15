@@ -17,11 +17,14 @@ class User extends Model
 
     public static function findByEmail(string $email): ?array
     {
-        return Database::fetch('SELECT * FROM users WHERE email = ? LIMIT 1', [$email]);
+        return Database::fetch(
+            'SELECT * FROM users WHERE email = ? AND role = \'admin\' LIMIT 1',
+            [$email]
+        );
     }
 
     /**
-     * Cari akun berdasarkan email, NIP guru, atau NIS siswa.
+     * Cari akun berdasarkan email admin, NIP guru, atau NIS siswa.
      */
     public static function findByIdentifier(string $identifier): ?array
     {
@@ -31,34 +34,39 @@ class User extends Model
             return null;
         }
 
-        // Email dapat digunakan oleh seluruh role.
         if (filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
             return Database::fetch(
-                'SELECT * FROM users WHERE email = ? LIMIT 1',
+                'SELECT * FROM users WHERE email = ? AND role = \'admin\' LIMIT 1',
                 [$identifier]
             );
         }
 
-        // Guru login memakai tepat 8 digit pertama NIP.
-        if (preg_match('/^\d{8}$/', $identifier) === 1) {
-            $guru = Database::fetch(
-                'SELECT u.* FROM users u
-                 INNER JOIN guru g ON g.kode_guru = u.kode_guru
-                 WHERE LEFT(g.nip, 8) = ? AND u.role = \'guru\'
-                 LIMIT 1',
-                [$identifier]
-            );
+        $guru = Database::fetch(
+             'SELECT u.* FROM users u
+             INNER JOIN guru g ON g.kode_guru = u.kode_guru
+             WHERE u.role = \'guru\'
+               AND LEFT(g.nip, 8) = ?
+             LIMIT 1',
+            [$identifier]
+        );
 
-            if ($guru !== null) {
-                return $guru;
-            }
+        if ($guru !== null) {
+            return $guru;
         }
 
-        // Siswa login memakai NIS.
         return Database::fetch(
             'SELECT * FROM users WHERE nis = ? AND role = \'siswa\' LIMIT 1',
             [$identifier]
         );
+    }
+
+    public static function isValidGuruSiswaIdentifier(string $identifier): bool
+    {
+        $identifier = trim($identifier);
+
+        return $identifier !== ''
+            && mb_strlen($identifier) <= 20
+            && preg_match('/^[A-Za-z0-9._-]+$/', $identifier) === 1;
     }
 
     public static function createForGuru(array $guru): string|int
@@ -70,7 +78,7 @@ class User extends Model
 
         return self::create([
             'name' => $guru['nama_guru'],
-            'email' => self::uniqueSystemEmail('guru.' . self::slug((string) $kodeGuru)),
+            'email' => null,
             'password' => password_hash((string) $guru['tanggal_lahir'], PASSWORD_DEFAULT),
             'role' => 'guru',
             'kode_guru' => $kodeGuru,
@@ -87,7 +95,7 @@ class User extends Model
 
         return self::create([
             'name' => $siswa['nama'],
-            'email' => self::uniqueSystemEmail('siswa.' . self::slug($nis)),
+            'email' => null,
             'password' => password_hash((string) $siswa['tanggal_lahir'], PASSWORD_DEFAULT),
             'role' => 'siswa',
             'kode_guru' => null,
@@ -119,26 +127,6 @@ class User extends Model
         );
     }
 
-    private static function uniqueSystemEmail(string $prefix): string
-    {
-        $base = strtolower($prefix) . '@siakad.local';
-        $email = $base;
-        $suffix = 1;
-
-        while (self::findByEmail($email) !== null) {
-            $email = strtolower($prefix) . '.' . $suffix . '@siakad.local';
-            $suffix++;
-        }
-
-        return $email;
-    }
-
-    private static function slug(string $value): string
-    {
-        $value = preg_replace('/[^a-zA-Z0-9]+/', '.', trim($value)) ?? '';
-        return trim(strtolower($value), '.') ?: 'akun';
-    }
-
     public static function findByKodeGuru(string $kodeGuru, ?int $ignoreId = null): ?array
     {
         $sql = 'SELECT * FROM users WHERE kode_guru = ?';
@@ -168,7 +156,7 @@ class User extends Model
     public static function withRelations(): array
     {
         return Database::fetchAll(
-            'SELECT u.*, g.nama_guru, s.nama AS nama_siswa
+            'SELECT u.*, g.nama_guru, LEFT(g.nip, 8) AS nip_login, s.nama AS nama_siswa
              FROM users u
              LEFT JOIN guru g ON g.kode_guru = u.kode_guru
              LEFT JOIN siswa s ON s.nis = u.nis
@@ -186,12 +174,12 @@ class User extends Model
         $params = [];
 
         if ($keyword !== '') {
-            $where = ' WHERE u.name LIKE ? OR u.email LIKE ? OR u.role LIKE ? OR g.nama_guru LIKE ? OR s.nama LIKE ?';
+            $where = ' WHERE u.name LIKE ? OR u.email LIKE ? OR u.kode_guru LIKE ? OR g.nip LIKE ? OR u.nis LIKE ? OR u.role LIKE ? OR g.nama_guru LIKE ? OR s.nama LIKE ?';
             $like = '%' . $keyword . '%';
-            $params = [$like, $like, $like, $like, $like];
+            $params = [$like, $like, $like, $like, $like, $like, $like, $like];
         }
 
-        $select = 'SELECT u.*, g.nama_guru, s.nama AS nama_siswa';
+        $select = 'SELECT u.*, g.nama_guru, LEFT(g.nip, 8) AS nip_login, s.nama AS nama_siswa';
         $order = " ORDER BY FIELD(u.role, 'admin', 'guru', 'siswa'), u.name ASC";
 
         if ($page > 0 && $perPage > 0) {

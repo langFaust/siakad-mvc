@@ -10,7 +10,7 @@
             <input type="text" name="q" value="<?= e($q) ?>" aria-label="Cari semester" class="h-10 w-full rounded-lg border border-gray-300 bg-white pl-9 pr-3 text-sm text-primary-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:w-64" placeholder="Cari kode / semester...">
             <button class="sr-only" type="submit">Cari</button>
         </form>
-        <a href="<?= e(url('semester/create')) ?>" class="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+        <a href="<?= e(url('semester/create')) ?>" class="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
             <i class="fa-solid fa-plus text-xs"></i> Tambah Semester
         </a>
     </div>
@@ -22,7 +22,7 @@
             <i class="fa-solid fa-calendar-check text-xs text-gray-400"></i>
             <span>Daftar Semester</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700"><?= $paginator->total ?> data</span>
+        <span><?= $paginator->total ?> data</span>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full min-w-[640px] text-left text-sm">
@@ -47,23 +47,23 @@
                 <?php endif; ?>
 
                 <?php foreach ($items as $index => $item): ?>
-                    <tr class="transition-colors hover:bg-gray-50/70">
+                    <tr class="transition-colors ">
                         <td class="hidden px-5 py-3.5 text-gray-500 sm:table-cell"><?= $paginator->from() + $index ?></td>
                         <td class="px-5 py-3.5">
-                            <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= e($item['kode_semester']) ?></span>
+                            <span><?= e($item['kode_semester']) ?></span>
                         </td>
                         <td class="px-5 py-3.5">
-                            <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700"><?= e($item['nama_semester']) ?></span>
+                            <span><?= e($item['nama_semester']) ?></span>
                         </td>
                         <td class="px-5 py-3.5">
                             <div class="flex items-center justify-end gap-1.5">
-                                <a href="<?= e(url('semester/' . $item['kode_semester'] . '/edit')) ?>" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700" title="Edit" aria-label="Edit <?= e($item['nama_semester']) ?>">
-                                    <i class="fa-solid fa-pen text-xs"></i>
+                                <a href="<?= e(url('semester/' . $item['kode_semester'] . '/edit')) ?>" class="inline-flex min-h-8 items-center justify-center whitespace-nowrap rounded-md border border-emerald-600 bg-emerald-600 px-2.5 py-1.5 text-xs font-medium text-white" title="Edit" aria-label="Edit <?= e($item['nama_semester']) ?>">
+                                    Edit
                                 </a>
                                 <form method="post" action="<?= e(url('semester/' . $item['kode_semester'] . '/delete')) ?>" class="inline-flex" data-confirm="Hapus semester <?= e($item['nama_semester']) ?>?">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-500 transition-colors hover:bg-red-50 hover:text-red-600" title="Hapus" aria-label="Hapus <?= e($item['nama_semester']) ?>">
-                                        <i class="fa-solid fa-trash text-xs"></i>
+                                    <button type="submit" class="inline-flex min-h-8 items-center justify-center whitespace-nowrap rounded-md border border-red-600 bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white" title="Hapus" aria-label="Hapus <?= e($item['nama_semester']) ?>">
+                                        Hapus
                                     </button>
                                 </form>
                             </div>

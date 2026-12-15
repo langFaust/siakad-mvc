@@ -42,7 +42,7 @@ $toneClass = [
             <i class="fa-solid fa-clipboard-check text-xs text-gray-400"></i>
             <span>Riwayat Kehadiran</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= count($items) ?> catatan</span>
+        <span><?= count($items) ?> catatan</span>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full min-w-[820px] text-left text-sm">
@@ -70,7 +70,7 @@ $toneClass = [
                 <?php endif; ?>
 
                 <?php foreach ($items as $index => $item): ?>
-                    <tr class="transition-colors hover:bg-gray-50/70">
+                    <tr class="transition-colors ">
                         <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                         <td class="whitespace-nowrap px-5 py-3.5 text-gray-500"><?= e(format_date($item['tanggal'])) ?></td>
                         <td class="px-5 py-3.5 font-medium text-primary-900"><?= e($item['nama_mapel']) ?></td>
@@ -79,7 +79,7 @@ $toneClass = [
                             <?= e(substr((string) $item['jam_masuk'], 0, 5)) ?>&ndash;<?= e(substr((string) $item['jam_keluar'], 0, 5)) ?>
                         </td>
                         <td class="px-5 py-3.5">
-                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset <?= e(status_class((string) $item['status'])) ?>"><?= e($item['status']) ?></span>
+                            <span><?= e($item['status']) ?></span>
                         </td>
                         <td class="px-5 py-3.5 text-xs text-gray-500"><?= e($item['keterangan'] ?? '-') ?></td>
                     </tr>

@@ -1,3 +1,81 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .dashboard-overview {
+    @apply overflow-hidden rounded-2xl bg-primary px-6 py-6 text-white shadow-card sm:px-8 sm:py-7;
+  }
+
+  .dashboard-overview-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-300;
+  }
+
+  .dashboard-overview-title {
+    @apply mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl;
+  }
+
+  .dashboard-overview-description {
+    @apply mt-2 max-w-3xl text-sm leading-relaxed text-[#DDDCC5];
+  }
+
+  .dashboard-overview-stats {
+    @apply mt-6 grid grid-cols-2 gap-3 border-t border-[#DDDCC5] pt-5 sm:grid-cols-4;
+  }
+
+  .dashboard-overview-stats--six {
+    @apply lg:grid-cols-6;
+  }
+
+  .dashboard-overview-stat {
+    @apply rounded-lg bg-accent px-3.5 py-3;
+  }
+
+  .dashboard-overview-stat-label {
+    @apply text-xs font-medium text-primary-800;
+  }
+
+  .dashboard-overview-stat-value {
+    @apply mt-1.5 text-2xl font-semibold leading-none tracking-tight text-primary tabular-nums;
+  }
+
+  .dashboard-panel {
+    @apply overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card;
+  }
+
+  .dashboard-panel-head {
+    @apply flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-3.5;
+  }
+
+  .dashboard-panel-title {
+    @apply text-sm font-semibold tracking-tight text-primary-900;
+  }
+
+  .dashboard-table {
+    @apply w-full text-left text-sm;
+  }
+
+  .dashboard-table thead {
+    @apply bg-gray-50 text-[11px] uppercase tracking-wide text-gray-500;
+  }
+
+  .dashboard-table th {
+    @apply px-5 py-3 font-semibold;
+  }
+
+  .dashboard-table tbody {
+    @apply divide-y divide-gray-100;
+  }
+
+  .dashboard-table td {
+    @apply px-5 py-3.5 align-middle;
+  }
+
+  .dashboard-quick-link {
+    @apply flex min-h-12 items-center gap-3 border-b border-gray-200 py-3 text-sm font-medium text-primary-800 last:border-b-0;
+  }
+
+  .dashboard-quick-link-mark {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700;
+  }
+}

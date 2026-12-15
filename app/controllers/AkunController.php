@@ -132,17 +132,27 @@ class AkunController extends Controller
 
     private function rules(bool $isCreate): array
     {
-        return [
+        $rules = [
             'name'     => 'required|max:255',
-            'email'    => 'required|email|max:255|unique:users,email,id',
             'password' => $isCreate ? 'required|min:6' : 'min:6',
             'role'     => 'required|in:admin,guru,siswa',
         ];
+
+        $role = trim((string) ($_POST['role'] ?? 'admin'));
+        $rules['email'] = $role === 'admin'
+            ? 'required|email|max:255|unique:users,email,id'
+            : 'nullable|email|max:255|unique:users,email,id';
+
+        return $rules;
     }
 
 
     private function checkRelations(array &$data, array $errors, ?int $ignoreId = null): array
     {
+        if ($data['role'] !== 'admin' && trim((string) ($data['email'] ?? '')) === '') {
+            $data['email'] = null;
+        }
+
         if ($data['role'] === 'guru') {
             $data['nis'] = '';
 

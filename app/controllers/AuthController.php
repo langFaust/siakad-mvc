@@ -15,16 +15,9 @@ class AuthController extends Controller
             $this->redirect(role_home(auth_role() ?? 'admin'));
         }
 
-        $demos = [
-            'admin' => ['identifier' => 'admin@siakad.test', 'password' => 'admin123'],
-            'guru'  => ['identifier' => '19850101', 'password' => 'guru123'],
-            'siswa' => ['identifier' => '2024001', 'password' => 'siswa123'],
-        ];
-
         $this->view('auth.login', [
             'title'  => 'Masuk',
             'action' => 'login',
-            'demos'  => $demos,
         ], 'layouts.auth');
     }
 
@@ -77,8 +70,16 @@ class AuthController extends Controller
     {
         $user = User::findByIdentifier($identifier);
 
-        if ($user === null || !password_verify($password, (string) $user['password'])) {
-            flash('errors', ['password' => 'Email/NIP/NIS atau password salah.']);
+        if ($user === null) {
+            $this->failUnknownIdentifier($identifier);
+        }
+
+        if (!password_verify($password, (string) $user['password'])) {
+            // Admin tidak diberi petunjuk apakah email atau password-nya yang salah.
+            if (($user['role'] ?? null) !== 'admin') {
+                flash('errors', ['password' => 'Password salah']);
+            }
+
             flash('old', ['identifier' => $identifier]);
             $this->redirect('login');
         }
@@ -104,11 +105,31 @@ class AuthController extends Controller
             'name'      => $user['name'],
             'email'     => $user['email'],
             'role'      => $userRole,
+            'login_identifier' => $userRole === 'guru'
+                ? substr($identifier, 0, 8)
+                : ($userRole === 'siswa' ? $user['nis'] : $user['email']),
             'kode_guru' => $user['kode_guru'] ?? null,
             'nis'       => $user['nis'] ?? null,
         ];
 
-        flash('success', 'Selamat datang, ' . $user['name'] . '!');
         $this->redirect(role_home($userRole));
+    }
+
+    private function failUnknownIdentifier(string $identifier): never
+    {
+        // Email hanya merupakan identitas admin. Kegagalan admin tetap generik
+        // dengan tidak menampilkan informasi apa pun pada halaman login.
+        if (filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+            flash('old', ['identifier' => $identifier]);
+            $this->redirect('login');
+        }
+
+        $message = User::isValidGuruSiswaIdentifier($identifier)
+            ? 'NIP/NIS tidak terdaftar'
+            : 'NIP/NIS salah';
+
+        flash('errors', ['identifier' => $message]);
+        flash('old', ['identifier' => $identifier]);
+        $this->redirect('login');
     }
 }

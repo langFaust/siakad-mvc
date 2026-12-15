@@ -18,6 +18,7 @@ $router->get('/guru/nilai/rekap', 'GuruPortalController@rekap');
 $router->get('/guru/absensi', 'GuruPortalController@absensi');
 $router->post('/guru/absensi/simpan', 'GuruPortalController@absensiStore');
 $router->get('/guru/tugas', 'GuruPortalController@tugas');
+$router->get('/guru/tugas/create', 'GuruPortalController@tugasCreate');
 $router->post('/guru/tugas/simpan', 'GuruPortalController@tugasStore');
 $router->post('/guru/tugas/{id}/hapus', 'GuruPortalController@tugasDestroy');
 $router->get('/siswa/dashboard', 'SiswaPortalController@dashboard');

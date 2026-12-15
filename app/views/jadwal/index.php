@@ -5,7 +5,7 @@
         <p class="mt-1 text-sm text-gray-500">Kelola jadwal berdasarkan tahun ajaran dan kelas.</p>
     </div>
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <a href="<?= e(url('jadwal/create')) ?>" class="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800">
+        <a href="<?= e(url('jadwal/create')) ?>" class="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors ">
             <i class="fa-solid fa-plus text-xs"></i> Tambah Jadwal
         </a>
     </div>
@@ -33,8 +33,8 @@
         </div>
     </div>
     <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
-        <a href="<?= e(url('jadwal')) ?>" class="inline-flex h-9 items-center rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-600 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700">Reset</a>
-        <button type="submit" class="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800">
+        <a href="<?= e(url('jadwal')) ?>" class="inline-flex h-9 items-center rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-600 transition-colors   ">Reset</a>
+        <button type="submit" class="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors ">
             <i class="fa-solid fa-filter text-xs"></i> Terapkan Filter
         </button>
     </div>
@@ -45,7 +45,7 @@
         <i class="fa-solid fa-clock text-xs text-gray-400"></i>
         <span>Daftar Jadwal</span>
     </div>
-    <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700"><?= (int) $total ?> data</span>
+    <span><?= (int) $total ?> data</span>
 </div>
 
 <?php if ($items === []): ?>
@@ -71,7 +71,7 @@
                 </thead>
                 <tbody>
                     <?php foreach ($items as $item): ?>
-                        <tr class="transition-colors hover:bg-gray-50/70">
+                        <tr class="transition-colors ">
                             <td class="border-b border-gray-100 px-5 py-3.5 font-medium text-primary-900"><?= e($item['hari'] ?? '-') ?></td>
                             <td class="border-b border-gray-100 px-5 py-3.5 text-primary-900"><?= e($item['nama_mapel'] ?? '-') ?></td>
                             <td class="border-b border-gray-100 px-5 py-3.5 text-gray-600"><?= e($item['nama_guru'] ?? '-') ?></td>
@@ -79,10 +79,10 @@
                             <td class="whitespace-nowrap border-b border-gray-100 px-5 py-3.5 tabular-nums text-gray-600"><?= e(substr((string) $item['jam_masuk'], 0, 5)) ?>&ndash;<?= e(substr((string) $item['jam_keluar'], 0, 5)) ?></td>
                             <td class="border-b border-gray-100 px-5 py-3.5">
                                 <div class="flex items-center justify-end gap-1.5">
-                                    <a href="<?= e(url('jadwal/' . $item['id'] . '/edit')) ?>" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700" title="Edit" aria-label="Edit jadwal"><i class="fa-solid fa-pen text-xs"></i></a>
+                                    <a href="<?= e(url('jadwal/' . $item['id'] . '/edit')) ?>" class="inline-flex min-h-8 items-center justify-center whitespace-nowrap rounded-md border border-emerald-600 bg-emerald-600 px-2.5 py-1.5 text-xs font-medium text-white" title="Edit" aria-label="Edit jadwal">Edit</a>
                                     <form method="post" action="<?= e(url('jadwal/' . $item['id'] . '/delete')) ?>" class="inline-flex" data-confirm="Hapus jadwal ini?">
                                         <?= csrf_field() ?>
-                                        <button type="submit" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-500 transition-colors hover:bg-red-50 hover:text-red-600" title="Hapus" aria-label="Hapus jadwal"><i class="fa-solid fa-trash text-xs"></i></button>
+                                        <button type="submit" class="inline-flex min-h-8 items-center justify-center whitespace-nowrap rounded-md border border-red-600 bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white" title="Hapus" aria-label="Hapus jadwal">Hapus</button>
                                     </form>
                                 </div>
                             </td>

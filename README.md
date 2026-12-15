@@ -86,13 +86,14 @@ Aplikasi Sistem Informasi Akademik (SIAKAD) sederhana dengan arsitektur **MVC (M
    | Role  | Email / NIP / NIS           | Password   |
    |-------|-----------------------------|------------|
    | Admin | `admin@siakad.test` (email) | `admin123` |
-   | Guru  | `19850101` (8 angka pertama NIP) | `guru123`  |
+    | Guru  | `19850101` (8 angka pertama NIP) | `guru123`  |
    | Siswa | `2024001` (NIS)             | `siswa123` |
 
-   Admin masuk dengan email, guru dengan 8 angka pertama NIP, dan siswa dengan NIS. Setelah login
-   berhasil, pengguna otomatis diarahkan ke dashboard role masing-masing. Akun
-   guru/siswa harus terhubung ke data guru/siswa; pengaturannya ada di menu
-   **Manajemen Akun** pada portal admin.
+    Admin masuk dengan email, guru dengan NIP, dan siswa dengan NIS. Setelah login
+    berhasil, pengguna otomatis diarahkan ke dashboard role masing-masing. Email hanya wajib
+    untuk admin; akun guru dan siswa dapat login tanpa email menggunakan identitas relasinya.
+    Akun guru/siswa harus terhubung ke data guru/siswa; pengaturannya ada di menu
+    **Manajemen Akun** pada portal admin.
 
 ## Role & Hak Akses
 

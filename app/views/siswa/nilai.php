@@ -1,7 +1,7 @@
 <div class="mb-6">
     <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Akademik</span>
     <h1 class="mt-1 text-2xl font-semibold tracking-tight text-primary-900">Nilai Saya</h1>
-    <p class="mt-1 text-sm text-gray-500">Nilai tugas, UTS, dan UAS yang sudah diinput oleh guru.</p>
+    <p class="mt-1 text-sm text-gray-500">Nilai harian, UTS, UAS, dan rekap nilai akhir.</p>
 </div>
 
 <div class="mb-4 grid gap-4 sm:grid-cols-2 lg:max-w-2xl">
@@ -35,7 +35,7 @@
             <i class="fa-solid fa-star text-xs text-gray-400"></i>
             <span>Rincian Nilai</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= count($items) ?> mata pelajaran</span>
+        <span><?= count($items) ?> mata pelajaran</span>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full min-w-[880px] text-left text-sm">
@@ -66,7 +66,7 @@
 
                 <?php foreach ($items as $index => $item): ?>
                     <?php $akhir = nilai_akhir($item['nilai_tugas'], $item['nilai_uts'], $item['nilai_uas']); ?>
-                    <tr class="transition-colors hover:bg-gray-50/70">
+                    <tr class="transition-colors ">
                         <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                         <td class="px-5 py-3.5 font-medium text-primary-900"><?= e($item['nama_mapel']) ?></td>
                         <td class="px-5 py-3.5 text-gray-500"><?= e($item['nama_semester']) ?></td>
@@ -75,7 +75,7 @@
                         <td class="px-5 py-3.5 text-center text-gray-500"><?= $item['nilai_uts'] === null ? '-' : e((string) (float) $item['nilai_uts']) ?></td>
                         <td class="px-5 py-3.5 text-center text-gray-500"><?= $item['nilai_uas'] === null ? '-' : e((string) (float) $item['nilai_uas']) ?></td>
                         <td class="px-5 py-3.5 text-center">
-                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset <?= $akhir !== null && $akhir >= 75 ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100' ?>">
+                            <span>
                                 <?= $akhir === null ? '-' : e((string) $akhir) ?>
                             </span>
                         </td>

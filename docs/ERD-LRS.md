@@ -44,13 +44,13 @@ Sumber acuan: [`database/schema.sql`](../database/schema.sql).
 | 10 | `kelas` | `tugas` | 1 : N | `tugas.kode_kelas` | Satu kelas menerima banyak tugas. |
 | 11 | `siswa` | `nilai` | 1 : N | `nilai.nis` | Satu siswa memiliki banyak nilai. |
 | 12 | `siswa` | `absensi` | 1 : N | `absensi.nis` | Satu siswa memiliki banyak catatan absensi. |
-| 13 | `semester` | `jadwal` | 1 : N | `jadwal.kode_semester` | Satu semester memiliki banyak jadwal. |
+| 13 | `semester` | `jadwal` | 0..1 : N | `jadwal.kode_semester` | Relasi legacy; jadwal operasional berlaku satu tahun ajaran dan tidak dibedakan berdasarkan semester. |
 | 14 | `semester` | `nilai` | 1 : N | `nilai.kode_semester` | Satu semester memiliki banyak nilai. |
 | 15 | `tahun_ajaran` | `jadwal` | 1 : N | `jadwal.kode_tahun_ajaran` | Satu tahun ajaran memiliki banyak jadwal. |
 | 16 | `tahun_ajaran` | `nilai` | 1 : N | `nilai.kode_tahun_ajaran` | Satu tahun ajaran memiliki banyak nilai. |
 | 17 | `jadwal` | `absensi` | 1 : N | `absensi.jadwal_id` | Satu jadwal memiliki banyak absensi. |
-| 18 | `guru` | `users` | 0..1 : 0..1 | `users.kode_guru` | Akun guru opsional, satu akun untuk satu guru. |
-| 19 | `siswa` | `users` | 0..1 : 0..1 | `users.nis` | Akun siswa opsional, satu akun untuk satu siswa. |
+| 18 | `guru` | `users` | 0..1 : 0..1 | `users.kode_guru` | Akun guru opsional, satu akun untuk satu guru; email tidak wajib. |
+| 19 | `siswa` | `users` | 0..1 : 0..1 | `users.nis` | Akun siswa opsional, satu akun untuk satu siswa; email tidak wajib. |
 
 ---
 
@@ -140,7 +140,7 @@ Versi LRS mandiri tersedia di [`LRS.md`](LRS.md).
 | 2 | `kode_mapel` | `VARCHAR(20)` | FK | Mengacu ke `mata_pelajaran.kode_mapel`. |
 | 3 | `kode_guru` | `VARCHAR(20)` | FK | Guru pengampu, mengacu ke `guru.kode_guru`. |
 | 4 | `kode_kelas` | `VARCHAR(20)` | FK | Kelas yang dijadwalkan. |
-| 5 | `kode_semester` | `VARCHAR(20)` | FK | Semester jadwal. |
+| 5 | `kode_semester` | `VARCHAR(20)` | FK, NULL | Kolom legacy untuk kompatibilitas data lama; bukan pembeda jadwal operasional. |
 | 6 | `kode_tahun_ajaran` | `VARCHAR(20)` | FK | Tahun ajaran jadwal. |
 | 7 | `hari` | `ENUM('Senin','Selasa','Rabu','Kamis','Jumat')` | - | Hari pelaksanaan pelajaran. |
 | 8 | `jam_masuk` | `TIME` | - | Jam mulai pelajaran. |
@@ -201,7 +201,7 @@ nilai_akhir = (30% × nilai_tugas) + (30% × nilai_uts) + (40% × nilai_uas)
 |---|---|---|---|---|
 | 1 | `id` | `BIGINT UNSIGNED` | PK | Auto increment. |
 | 2 | `name` | `VARCHAR(255)` | - | Nama pengguna. |
-| 3 | `email` | `VARCHAR(255)` | UK | Email login, harus unik. |
+| 3 | `email` | `VARCHAR(255)` | UK, NULL | Email login admin; harus unik jika diisi. |
 | 4 | `email_verified_at` | `TIMESTAMP` | - | Waktu verifikasi email. |
 | 5 | `password` | `VARCHAR(255)` | - | Hash password. |
 | 6 | `role` | `ENUM('admin', 'guru', 'siswa')` | - | Role pengguna. |
@@ -214,6 +214,8 @@ nilai_akhir = (30% × nilai_tugas) + (30% × nilai_uts) + (40% × nilai_uas)
 - Role `admin` tidak terhubung ke `guru` maupun `siswa`.
 - Role `guru` wajib memiliki `kode_guru` yang valid.
 - Role `siswa` wajib memiliki `nis` yang valid.
+- Email wajib diisi untuk role `admin`, sedangkan role `guru` dan `siswa` boleh memiliki email `NULL`.
+- Guru login menggunakan 8 angka pertama NIP, sedangkan siswa login menggunakan NIS.
 - `kode_guru` dan `nis` boleh `NULL` karena akun admin tidak memerlukannya.
 - `kode_guru` dan `nis` bersifat **UNIQUE**: satu guru/siswa hanya boleh memiliki satu akun. Beberapa nilai `NULL` tetap diperbolehkan, sehingga banyak akun admin tidak saling bentrok.
 

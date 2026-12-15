@@ -21,7 +21,7 @@ $basePath = current_path();
     <nav class="flex items-center gap-1" aria-label="Navigasi halaman">
         <?php if ($paginator->hasPrevious()): ?>
             <a href="<?= e(paginate_url($paginator->previousPage())) ?>"
-               class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs text-gray-500 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
+               class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs text-gray-500 transition-colors   "
                aria-label="Halaman sebelumnya">
                 <i class="fa-solid fa-chevron-left text-[10px]"></i>
             </a>
@@ -38,7 +38,7 @@ $basePath = current_path();
                 <span class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg bg-primary px-2 text-xs font-semibold text-white" aria-current="page"><?= $page ?></span>
             <?php else: ?>
                 <a href="<?= e(paginate_url($page)) ?>"
-                   class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-600 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700">
+                   class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-600 transition-colors   ">
                     <?= $page ?>
                 </a>
             <?php endif; ?>
@@ -46,7 +46,7 @@ $basePath = current_path();
 
         <?php if ($paginator->hasNext()): ?>
             <a href="<?= e(paginate_url($paginator->nextPage())) ?>"
-               class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs text-gray-500 transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
+               class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs text-gray-500 transition-colors   "
                aria-label="Halaman berikutnya">
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </a>

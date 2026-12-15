@@ -170,7 +170,7 @@
         toast.innerHTML =
             '<i class="fa-solid ' + icon + ' mt-0.5"></i>' +
             '<span class="flex-1 leading-relaxed">' + escapeHtml(message) + '</span>' +
-            '<button type="button" class="ml-2 mt-0.5 text-current opacity-70 hover:opacity-100 transition-colors" data-toast-close aria-label="Tutup">' +
+            '<button type="button" class="ml-2 mt-0.5 text-current opacity-100" data-toast-close aria-label="Tutup">' +
             '<i class="fa-solid fa-xmark text-xs"></i>' +
             '</button>';
 
@@ -240,8 +240,8 @@
             '</div>' +
             '<p class="mb-6 text-sm text-gray-600 leading-relaxed" id="confirm-message">Apakah Anda yakin?</p>' +
             '<div class="flex justify-end gap-2">' +
-            '<button type="button" id="confirm-cancel" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">Batal</button>' +
-            '<button type="button" id="confirm-ok" class="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-700">Hapus</button>' +
+            '<button type="button" id="confirm-cancel" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors ">Batal</button>' +
+            '<button type="button" id="confirm-ok" class="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition-colors ">Hapus</button>' +
             '</div>';
 
         overlay.appendChild(box);
@@ -307,7 +307,7 @@
         });
     });
     var backToTop = document.createElement('button');
-    backToTop.className = 'fixed bottom-5 left-5 z-40 hidden rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-opacity opacity-0 hover:bg-primary-800';
+    backToTop.className = 'fixed bottom-5 left-5 z-40 hidden rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-opacity opacity-0 ';
     backToTop.innerHTML = '<i class="fa-solid fa-arrow-up text-xs"></i>';
     backToTop.setAttribute('aria-label', 'Kembali ke atas');
     document.body.appendChild(backToTop);
@@ -372,9 +372,7 @@
         var tabs = $$('[data-day-tab]', tabList);
         var panels = $$('[data-day-panel]');
         var activeTabClasses = ['border-primary', 'bg-primary', 'text-white'];
-        var inactiveTabClasses = ['border-gray-200', 'bg-white', 'text-gray-600', 'hover:border-primary-200', 'hover:bg-primary-50', 'hover:text-primary-700'];
-        var activeBadgeClasses = ['bg-white/20', 'text-white'];
-        var inactiveBadgeClasses = ['bg-gray-100', 'text-gray-600'];
+        var inactiveTabClasses = ['border-gray-200', 'bg-white', 'text-gray-600'];
 
         tabs.forEach(function (tab) {
             tab.addEventListener('click', function (event) {
@@ -387,11 +385,6 @@
                     activeTabClasses.forEach(function (c) { t.classList.toggle(c, selected); });
                     inactiveTabClasses.forEach(function (c) { t.classList.toggle(c, !selected); });
 
-                    var badge = t.querySelector('[data-day-badge]');
-                    if (badge) {
-                        activeBadgeClasses.forEach(function (c) { badge.classList.toggle(c, selected); });
-                        inactiveBadgeClasses.forEach(function (c) { badge.classList.toggle(c, !selected); });
-                    }
                 });
 
                 panels.forEach(function (panel) {

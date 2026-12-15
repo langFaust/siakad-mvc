@@ -75,6 +75,10 @@ class GuruPortalController extends Controller
 
     public function nilai(): void
     {
+        $tab = trim((string) ($_GET['tab'] ?? 'harian'));
+        if (!in_array($tab, ['harian', 'rapor'], true)) {
+            $tab = 'harian';
+        }
         $selectedId = (int) ($_GET['jadwal'] ?? 0);
         $semesterOptions = Semester::options();
         $selectedSemester = trim((string) ($_GET['semester'] ?? (array_key_first($semesterOptions) ?? '')));
@@ -103,6 +107,7 @@ class GuruPortalController extends Controller
 
         $this->view('guru.nilai', [
             'title'          => 'Input Nilai',
+            'tab'            => $tab,
             'jadwalOptions'  => Jadwal::optionsForPenilaian($this->kodeGuru),
             'selectedId'     => $selectedId,
             'semesterOptions'=> $semesterOptions,
@@ -121,12 +126,15 @@ class GuruPortalController extends Controller
 
     public function nilaiStore(): void
     {
+        $tab = ($_POST['tab'] ?? '') === 'rapor' ? 'rapor' : 'harian';
+        $redirectUrl = static fn (int $id, string $semester): string =>
+            'guru/nilai?tab=' . $tab . '&jadwal=' . $id . '&semester=' . rawurlencode($semester);
         $jadwalId = (int) ($_POST['jadwal_id'] ?? 0);
         $semesterOptions = Semester::options();
         $selectedSemester = trim((string) ($_POST['kode_semester'] ?? ''));
         if (!isset($semesterOptions[$selectedSemester])) {
             flash('error', 'Semester penilaian tidak valid.');
-            $this->redirect('guru/nilai?jadwal=' . $jadwalId);
+            $this->redirect($redirectUrl($jadwalId, ''));
         }
         $jadwal = $this->jadwalMilik($jadwalId);
         $siswa = Siswa::byKelas((string) $jadwal['kode_kelas']);
@@ -148,8 +156,13 @@ class GuruPortalController extends Controller
         foreach ($siswa as $murid) {
             $nis = (string) $murid['nis'];
 
+            $studentInput = is_array($input[$nis] ?? null) ? $input[$nis] : [];
             foreach (['tugas' => 'nilai_tugas', 'uts' => 'nilai_uts', 'uas' => 'nilai_uas'] as $key => $_) {
-                $raw = trim((string) ($input[$nis][$key] ?? ''));
+                if (!array_key_exists($key, $studentInput)) {
+                    continue;
+                }
+
+                $raw = trim((string) ($studentInput[$key] ?? ''));
 
                 if ($raw === '') {
                     $clean[$nis][$key] = null;
@@ -185,7 +198,7 @@ class GuruPortalController extends Controller
 
         if ($errors !== []) {
             flash('errors', $errors);
-            $this->redirect('guru/nilai?jadwal=' . $jadwalId . '&semester=' . rawurlencode($selectedSemester));
+            $this->redirect($redirectUrl($jadwalId, $selectedSemester));
         }
 
         try {
@@ -196,15 +209,16 @@ class GuruPortalController extends Controller
                     continue;
                 }
 
-                if ($komponen['tugas'] !== null || $komponen['uts'] !== null || $komponen['uas'] !== null) {
+                if ($komponen !== []) {
+                    $current = Nilai::findForStudentAndJadwal((string) $nis, $jadwal, $selectedSemester) ?? [];
                     Nilai::upsert(
                         (string) $nis,
                         (string) $jadwal['kode_mapel'],
                         $selectedSemester,
                         (string) $jadwal['kode_tahun_ajaran'],
-                        $komponen['tugas'],
-                        $komponen['uts'],
-                        $komponen['uas']
+                        array_key_exists('tugas', $komponen) ? $komponen['tugas'] : (($current['nilai_tugas'] ?? null) === null ? null : (float) $current['nilai_tugas']),
+                        array_key_exists('uts', $komponen) ? $komponen['uts'] : (($current['nilai_uts'] ?? null) === null ? null : (float) $current['nilai_uts']),
+                        array_key_exists('uas', $komponen) ? $komponen['uas'] : (($current['nilai_uas'] ?? null) === null ? null : (float) $current['nilai_uas'])
                     );
                 }
             }
@@ -241,11 +255,11 @@ class GuruPortalController extends Controller
                 Database::rollBack();
             }
             flash('error', 'Nilai gagal disimpan. Silakan coba lagi.');
-            $this->redirect('guru/nilai?jadwal=' . $jadwalId . '&semester=' . rawurlencode($selectedSemester));
+            $this->redirect($redirectUrl($jadwalId, $selectedSemester));
         }
 
         flash('success', 'Nilai berhasil disimpan.');
-        $this->redirect('guru/nilai?jadwal=' . $jadwalId . '&semester=' . rawurlencode($selectedSemester));
+        $this->redirect($redirectUrl($jadwalId, $selectedSemester));
     }
 
     public function rekap(): void
@@ -294,11 +308,12 @@ class GuruPortalController extends Controller
 
     public function absensi(): void
     {
+        $today = date('Y-m-d');
         $selectedId = (int) ($_GET['jadwal'] ?? 0);
-        $tanggal = trim((string) ($_GET['tanggal'] ?? date('Y-m-d')));
+        $tanggal = trim((string) ($_GET['tanggal'] ?? $today));
 
         if (!$this->isValidDate($tanggal)) {
-            $tanggal = date('Y-m-d');
+            $tanggal = $today;
         }
 
         $selectedJadwal = null;
@@ -315,8 +330,10 @@ class GuruPortalController extends Controller
 
         $this->view('guru.absensi', [
             'title'          => 'Absensi Siswa',
-            'jadwalOptions'  => Jadwal::optionsForGuru($this->kodeGuru),
-            'selectedId'     => $selectedId,
+            'cardGroups'     => $selectedJadwal === null
+                ? $this->buildJadwalCards(Jadwal::forGuru($this->kodeGuru), $today)
+                : [],
+            'todayLabel'     => $this->hariIndonesia($today) . ', ' . format_date($today),
             'selectedJadwal' => $selectedJadwal,
             'tanggal'        => $tanggal,
             'siswa'          => $siswa,
@@ -363,7 +380,14 @@ class GuruPortalController extends Controller
         $this->view('guru.tugas', [
             'title'         => 'Tugas',
             'items'         => Tugas::forGuru($this->kodeGuru),
-            'jadwalOptions' => Jadwal::optionsForMapelKelas($this->kodeGuru),
+        ]);
+    }
+
+    public function tugasCreate(): void
+    {
+        $this->view('guru.tugas-create', [
+            'title'           => 'Tambah Tugas',
+            'jadwalOptions'   => Jadwal::optionsForMapelKelas($this->kodeGuru),
             'semesterOptions' => Semester::options(),
         ]);
     }
@@ -403,7 +427,7 @@ class GuruPortalController extends Controller
         if ($errors !== []) {
             flash('errors', $errors);
             flash('old', $data);
-            $this->redirect('guru/tugas');
+            $this->redirect('guru/tugas/create');
         }
 
         Tugas::create([
@@ -432,6 +456,80 @@ class GuruPortalController extends Controller
 
         flash('success', 'Tugas berhasil dihapus.');
         $this->redirect('guru/tugas');
+    }
+
+    private function buildJadwalCards(array $items, string $today): array
+    {
+        $dayOrder = [
+            'Senin'  => 1,
+            'Selasa' => 2,
+            'Rabu'   => 3,
+            'Kamis'  => 4,
+            'Jumat'  => 5,
+            'Sabtu'  => 6,
+            'Minggu' => 7,
+        ];
+
+        $todayIndex = $dayOrder[$this->hariIndonesia($today)] ?? 7;
+        $groups = [];
+
+        foreach ($items as $item) {
+            $hari = (string) ($item['hari'] ?? '');
+
+            if (!isset($dayOrder[$hari])) {
+                continue;
+            }
+
+            $offset = ($dayOrder[$hari] - $todayIndex + 7) % 7;
+            $tanggal = date('Y-m-d', strtotime($today . ' +' . $offset . ' days'));
+
+            $item['tanggal_absensi'] = $tanggal;
+
+            if (!isset($groups[$hari])) {
+                $groups[$hari] = [
+                    'hari'     => $hari,
+                    'offset'   => $offset,
+                    'tanggal'  => $tanggal,
+                    'is_today' => $offset === 0,
+                    'label'    => $offset === 0 ? 'Hari Ini' : $hari,
+                    'items'    => [],
+                ];
+            }
+
+            $groups[$hari]['items'][] = $item;
+        }
+
+        usort($groups, static function (array $a, array $b): int {
+            $byOffset = $a['offset'] <=> $b['offset'];
+
+            return $byOffset !== 0 ? $byOffset : strcmp($a['hari'], $b['hari']);
+        });
+
+        foreach ($groups as &$group) {
+            usort($group['items'], static function (array $a, array $b): int {
+                return strcmp((string) $a['jam_masuk'], (string) $b['jam_masuk']);
+            });
+        }
+        unset($group);
+
+        return $groups;
+    }
+
+    private function hariIndonesia(string $date): string
+    {
+        $days = [
+            'Sunday'    => 'Minggu',
+            'Monday'    => 'Senin',
+            'Tuesday'   => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday'  => 'Kamis',
+            'Friday'    => 'Jumat',
+            'Saturday'  => 'Sabtu',
+        ];
+
+        $english = date('l', strtotime($date));
+
+        return $days[$english] ?? $english;
     }
 
     private function jadwalMilik(int $id): array

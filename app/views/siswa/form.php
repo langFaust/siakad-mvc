@@ -17,7 +17,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
         <p class="mt-1 text-sm text-gray-500"><?= $isEdit ? 'Perbarui data siswa. NIS tidak dapat diubah.' : 'Tambahkan data siswa baru.' ?></p>
     </div>
     <div>
-        <a href="<?= e(url('siswa')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+        <a href="<?= e(url('siswa')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 transition-colors ">
             <i class="fa-solid fa-arrow-left text-xs"></i> Kembali
         </a>
     </div>
@@ -31,7 +31,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
             <i class="fa-solid fa-user-graduate text-xs text-gray-400"></i>
             <span>Informasi Siswa</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700"><?= $isEdit ? 'Mode edit' : 'Data baru' ?></span>
+        <span><?= $isEdit ? 'Mode edit' : 'Data baru' ?></span>
     </div>
 
     <div class="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
@@ -130,8 +130,8 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
     </div>
 
     <div class="flex flex-col-reverse gap-2 border-t border-gray-200 bg-gray-50/60 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
-        <a href="<?= e(url('siswa')) ?>" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-primary-900">Batal</a>
-        <button type="submit" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+        <a href="<?= e(url('siswa')) ?>" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium text-gray-600 transition-colors  ">Batal</a>
+        <button type="submit" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
             <i class="fa-solid fa-floppy-disk text-xs"></i> Simpan
         </button>
     </div>

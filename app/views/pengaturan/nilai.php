@@ -26,6 +26,6 @@ $getValue = static fn (string $key, float $default): string => e((string) ($old[
         <?php endforeach; ?>
     </div>
     <div class="flex justify-end border-t border-gray-200 bg-gray-50/60 px-5 py-4 sm:px-6">
-        <button class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary-800" type="submit"><i class="fa-solid fa-floppy-disk text-xs"></i> Simpan Bobot</button>
+        <button class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white " type="submit"><i class="fa-solid fa-floppy-disk text-xs"></i> Simpan Bobot</button>
     </div>
 </form>

@@ -1,0 +1,88 @@
+i.fa-solid,
+i.fa-regular {
+    font-style: normal;
+    line-height: 1;
+}
+
+i.fa-solid::before,
+i.fa-regular::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.fa-angle-right::before { -webkit-mask-image: url("../icons/fa-angle-right.svg"); mask-image: url("../icons/fa-angle-right.svg"); }
+.fa-arrow-left::before { -webkit-mask-image: url("../icons/fa-arrow-left.svg"); mask-image: url("../icons/fa-arrow-left.svg"); }
+.fa-arrow-right::before { -webkit-mask-image: url("../icons/fa-arrow-right.svg"); mask-image: url("../icons/fa-arrow-right.svg"); }
+.fa-arrow-up::before { -webkit-mask-image: url("../icons/fa-arrow-up.svg"); mask-image: url("../icons/fa-arrow-up.svg"); }
+.fa-bars::before { -webkit-mask-image: url("../icons/fa-bars.svg"); mask-image: url("../icons/fa-bars.svg"); }
+.fa-book-open::before { -webkit-mask-image: url("../icons/fa-book-open.svg"); mask-image: url("../icons/fa-book-open.svg"); }
+.fa-border-all::before { -webkit-mask-image: url("../icons/fa-border-all.svg"); mask-image: url("../icons/fa-border-all.svg"); }
+.fa-calendar::before { -webkit-mask-image: url("../icons/fa-calendar.svg"); mask-image: url("../icons/fa-calendar.svg"); }
+.fa-calendar-check::before { -webkit-mask-image: url("../icons/fa-calendar-check.svg"); mask-image: url("../icons/fa-calendar-check.svg"); }
+.fa-calendar-days::before { -webkit-mask-image: url("../icons/fa-calendar-days.svg"); mask-image: url("../icons/fa-calendar-days.svg"); }
+.fa-calendar-plus::before { -webkit-mask-image: url("../icons/fa-calendar-plus.svg"); mask-image: url("../icons/fa-calendar-plus.svg"); }
+.fa-chalkboard-user::before { -webkit-mask-image: url("../icons/fa-chalkboard-user.svg"); mask-image: url("../icons/fa-chalkboard-user.svg"); }
+.fa-chart-line::before { -webkit-mask-image: url("../icons/fa-chart-line.svg"); mask-image: url("../icons/fa-chart-line.svg"); }
+.fa-chevron-down::before { -webkit-mask-image: url("../icons/fa-chevron-down.svg"); mask-image: url("../icons/fa-chevron-down.svg"); }
+.fa-chevron-left::before { -webkit-mask-image: url("../icons/fa-chevron-left.svg"); mask-image: url("../icons/fa-chevron-left.svg"); }
+.fa-chevron-right::before { -webkit-mask-image: url("../icons/fa-chevron-right.svg"); mask-image: url("../icons/fa-chevron-right.svg"); }
+.fa-circle-check::before { -webkit-mask-image: url("../icons/fa-circle-check.svg"); mask-image: url("../icons/fa-circle-check.svg"); }
+.fa-circle-exclamation::before { -webkit-mask-image: url("../icons/fa-circle-exclamation.svg"); mask-image: url("../icons/fa-circle-exclamation.svg"); }
+.fa-circle-info::before { -webkit-mask-image: url("../icons/fa-circle-info.svg"); mask-image: url("../icons/fa-circle-info.svg"); }
+.fa-circle-notch::before { -webkit-mask-image: url("../icons/fa-circle-notch.svg"); mask-image: url("../icons/fa-circle-notch.svg"); }
+.fa-clipboard-check::before { -webkit-mask-image: url("../icons/fa-clipboard-check.svg"); mask-image: url("../icons/fa-clipboard-check.svg"); }
+.fa-clipboard-user::before { -webkit-mask-image: url("../icons/fa-clipboard-user.svg"); mask-image: url("../icons/fa-clipboard-user.svg"); }
+.fa-clock::before { -webkit-mask-image: url("../icons/fa-clock.svg"); mask-image: url("../icons/fa-clock.svg"); }
+.fa-door-open::before { -webkit-mask-image: url("../icons/fa-door-open.svg"); mask-image: url("../icons/fa-door-open.svg"); }
+.fa-envelope-open-text::before { -webkit-mask-image: url("../icons/fa-envelope-open-text.svg"); mask-image: url("../icons/fa-envelope-open-text.svg"); }
+.fa-eye::before { -webkit-mask-image: url("../icons/fa-eye.svg"); mask-image: url("../icons/fa-eye.svg"); }
+.fa-eye-slash::before { -webkit-mask-image: url("../icons/fa-eye-slash.svg"); mask-image: url("../icons/fa-eye-slash.svg"); }
+.fa-file-lines::before { -webkit-mask-image: url("../icons/fa-file-lines.svg"); mask-image: url("../icons/fa-file-lines.svg"); }
+.fa-file-pen::before { -webkit-mask-image: url("../icons/fa-file-pen.svg"); mask-image: url("../icons/fa-file-pen.svg"); }
+.fa-filter::before { -webkit-mask-image: url("../icons/fa-filter.svg"); mask-image: url("../icons/fa-filter.svg"); }
+.fa-floppy-disk::before { -webkit-mask-image: url("../icons/fa-floppy-disk.svg"); mask-image: url("../icons/fa-floppy-disk.svg"); }
+.fa-graduation-cap::before { -webkit-mask-image: url("../icons/fa-graduation-cap.svg"); mask-image: url("../icons/fa-graduation-cap.svg"); }
+.fa-hand-pointer::before { -webkit-mask-image: url("../icons/fa-hand-pointer.svg"); mask-image: url("../icons/fa-hand-pointer.svg"); }
+.fa-hourglass-half::before { -webkit-mask-image: url("../icons/fa-hourglass-half.svg"); mask-image: url("../icons/fa-hourglass-half.svg"); }
+.fa-id-card::before { -webkit-mask-image: url("../icons/fa-id-card.svg"); mask-image: url("../icons/fa-id-card.svg"); }
+.fa-key::before { -webkit-mask-image: url("../icons/fa-key.svg"); mask-image: url("../icons/fa-key.svg"); }
+.fa-list-check::before { -webkit-mask-image: url("../icons/fa-list-check.svg"); mask-image: url("../icons/fa-list-check.svg"); }
+.fa-lock::before { -webkit-mask-image: url("../icons/fa-lock.svg"); mask-image: url("../icons/fa-lock.svg"); }
+.fa-magnifying-glass::before { -webkit-mask-image: url("../icons/fa-magnifying-glass.svg"); mask-image: url("../icons/fa-magnifying-glass.svg"); }
+.fa-notes-medical::before { -webkit-mask-image: url("../icons/fa-notes-medical.svg"); mask-image: url("../icons/fa-notes-medical.svg"); }
+.fa-pen::before { -webkit-mask-image: url("../icons/fa-pen.svg"); mask-image: url("../icons/fa-pen.svg"); }
+.fa-pen-to-square::before { -webkit-mask-image: url("../icons/fa-pen-to-square.svg"); mask-image: url("../icons/fa-pen-to-square.svg"); }
+.fa-plus::before { -webkit-mask-image: url("../icons/fa-plus.svg"); mask-image: url("../icons/fa-plus.svg"); }
+.fa-right-from-bracket::before { -webkit-mask-image: url("../icons/fa-right-from-bracket.svg"); mask-image: url("../icons/fa-right-from-bracket.svg"); }
+.fa-right-to-bracket::before { -webkit-mask-image: url("../icons/fa-right-to-bracket.svg"); mask-image: url("../icons/fa-right-to-bracket.svg"); }
+.fa-sitemap::before { -webkit-mask-image: url("../icons/fa-sitemap.svg"); mask-image: url("../icons/fa-sitemap.svg"); }
+.fa-sliders::before { -webkit-mask-image: url("../icons/fa-sliders.svg"); mask-image: url("../icons/fa-sliders.svg"); }
+.fa-star::before { -webkit-mask-image: url("../icons/fa-star.svg"); mask-image: url("../icons/fa-star.svg"); }
+.fa-table-list::before { -webkit-mask-image: url("../icons/fa-table-list.svg"); mask-image: url("../icons/fa-table-list.svg"); }
+.fa-trash::before { -webkit-mask-image: url("../icons/fa-trash.svg"); mask-image: url("../icons/fa-trash.svg"); }
+.fa-triangle-exclamation::before { -webkit-mask-image: url("../icons/fa-triangle-exclamation.svg"); mask-image: url("../icons/fa-triangle-exclamation.svg"); }
+.fa-user::before { -webkit-mask-image: url("../icons/fa-user.svg"); mask-image: url("../icons/fa-user.svg"); }
+.fa-user-graduate::before { -webkit-mask-image: url("../icons/fa-user-graduate.svg"); mask-image: url("../icons/fa-user-graduate.svg"); }
+.fa-user-plus::before { -webkit-mask-image: url("../icons/fa-user-plus.svg"); mask-image: url("../icons/fa-user-plus.svg"); }
+.fa-users::before { -webkit-mask-image: url("../icons/fa-users.svg"); mask-image: url("../icons/fa-users.svg"); }
+.fa-user-shield::before { -webkit-mask-image: url("../icons/fa-user-shield.svg"); mask-image: url("../icons/fa-user-shield.svg"); }
+.fa-user-xmark::before { -webkit-mask-image: url("../icons/fa-user-xmark.svg"); mask-image: url("../icons/fa-user-xmark.svg"); }
+.fa-xmark::before { -webkit-mask-image: url("../icons/fa-xmark.svg"); mask-image: url("../icons/fa-xmark.svg"); }
+
+.fa-spin {
+    animation: thesvg-icon-spin 1s linear infinite;
+}
+
+@keyframes thesvg-icon-spin {
+    to { transform: rotate(360deg); }
+}

@@ -19,7 +19,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
         <p class="mt-1 text-sm text-gray-500"><?= $isEdit ? 'Perbarui akun login dan relasinya.' : 'Buat akun login baru untuk admin, guru, atau siswa.' ?></p>
     </div>
     <div>
-        <a href="<?= e(url('akun')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50">
+        <a href="<?= e(url('akun')) ?>" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 transition-colors ">
             <i class="fa-solid fa-arrow-left text-xs"></i> Kembali
         </a>
     </div>
@@ -33,7 +33,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
             <i class="fa-solid fa-user-shield text-xs text-gray-400"></i>
             <span>Informasi Akun</span>
         </div>
-        <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700"><?= $isEdit ? 'Mode edit' : 'Akun baru' ?></span>
+        <span><?= $isEdit ? 'Mode edit' : 'Akun baru' ?></span>
     </div>
 
     <div class="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
@@ -53,7 +53,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
         </div>
 
         <div>
-            <label class="<?= $labelClass ?>" for="email">Email <span class="text-red-500">*</span></label>
+            <label class="<?= $labelClass ?>" for="email">Email <span data-email-required class="text-red-500">*</span></label>
             <input
                 type="email"
                 id="email"
@@ -61,8 +61,8 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
                 class="<?= $inputClass ?> <?= isset($errors['email']) ? $inputInvalid : $inputNormal ?>"
                 value="<?= e(old_value($old, $item ?? [], 'email')) ?>"
                 maxlength="255"
-                required
             >
+            <p data-email-hint class="mt-1.5 text-xs text-gray-500">Wajib untuk akun administrator.</p>
             <?= field_error($errors, 'email') ?>
         </div>
 
@@ -87,7 +87,7 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
                 class="<?= $inputClass ?> <?= isset($errors['password']) ? $inputInvalid : $inputNormal ?>"
                 autocomplete="new-password"
                 minlength="6"
-                placeholder="<?= $isEdit ? '••••••••' : 'Minimal 6 karakter' ?>"
+                placeholder="<?= $isEdit ? 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢' : 'Minimal 6 karakter' ?>"
                 <?= $isEdit ? '' : 'required' ?>
             >
             <?= field_error($errors, 'password') ?>
@@ -119,8 +119,8 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
     </div>
 
     <div class="flex flex-col-reverse gap-2 border-t border-gray-200 bg-gray-50/60 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
-        <a href="<?= e(url('akun')) ?>" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-primary-900">Batal</a>
-        <button type="submit" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+        <a href="<?= e(url('akun')) ?>" class="inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium text-gray-600 transition-colors  ">Batal</a>
+        <button type="submit" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white transition-colors  focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
             <i class="fa-solid fa-floppy-disk text-xs"></i> Simpan
         </button>
     </div>
@@ -139,6 +139,17 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
         fields.forEach(function (field) {
             field.style.display = field.getAttribute('data-role-field') === role.value ? '' : 'none';
         });
+
+        var email = document.getElementById('email');
+        var requiredMark = document.querySelector('[data-email-required]');
+        var hint = document.querySelector('[data-email-hint]');
+        var isAdmin = role.value === 'admin';
+
+        email.required = isAdmin;
+        requiredMark.style.display = isAdmin ? '' : 'none';
+        hint.textContent = isAdmin
+            ? 'Wajib untuk akun administrator.'
+            : 'Opsional untuk guru dan siswa; tidak perlu diisi jika tidak memiliki email.';
     }
 
     role.addEventListener('change', sync);

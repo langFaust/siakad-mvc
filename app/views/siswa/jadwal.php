@@ -13,11 +13,8 @@
            data-day-tab="<?= e($day) ?>"
            class="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors <?= $isActive
                ? 'border-primary bg-primary text-white'
-               : 'border-gray-200 bg-white text-gray-600 hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700' ?>">
+               : 'border-gray-200 bg-white text-gray-600' ?>">
             <span><?= e($day) ?></span>
-            <span data-day-badge class="inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold <?= $isActive
-                ? 'bg-white/20 text-white'
-                : 'bg-gray-100 text-gray-600' ?>"><?= count($groupedItems[$day] ?? []) ?></span>
         </a>
     <?php endforeach; ?>
 </div>
@@ -30,7 +27,7 @@
                 <i class="fa-solid fa-clock text-xs text-gray-400"></i>
                 <span>Jadwal Hari <?= e($day) ?></span>
             </div>
-            <span class="inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-100"><?= count($dayItems) ?> jadwal</span>
+            <span><?= count($dayItems) ?> jadwal</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-[700px] text-left text-sm">
@@ -56,7 +53,7 @@
                     <?php endif; ?>
 
                     <?php foreach ($dayItems as $index => $item): ?>
-                        <tr class="transition-colors hover:bg-gray-50/70">
+                        <tr class="transition-colors ">
                             <td class="px-5 py-3.5 text-gray-500"><?= $index + 1 ?></td>
                             <td class="px-5 py-3.5 font-medium text-primary-900"><?= e($item['nama_mapel'] ?? '-') ?></td>
                             <td class="px-5 py-3.5 text-gray-500"><?= e($item['nama_guru'] ?? '-') ?></td>

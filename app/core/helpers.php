@@ -83,8 +83,8 @@ function nav_class(string $path, bool $exact = false): string
     $base = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors';
 
     return $base . ' ' . ($isActive
-        ? 'bg-primary text-white'
-        : 'text-gray-600 hover:bg-gray-50 hover:text-primary-900');
+        ? 'bg-accent text-primary ring-1 ring-inset ring-accent-600'
+        : 'text-[#DDDCC5]');
 }
 
 
@@ -200,7 +200,21 @@ function predikat(mixed $nilai): string
 
     $nilai = (float) $nilai;
 
-    return $nilai >= 85 ? 'A' : ($nilai >= 75 ? 'B' : ($nilai >= 65 ? 'C' : 'D'));
+    return $nilai >= 95 ? 'A+'
+        : ($nilai >= 85 ? 'A'
+        : ($nilai >= 80 ? 'B+'
+        : ($nilai >= 75 ? 'B'
+        : ($nilai >= 70 ? 'C+'
+        : ($nilai >= 65 ? 'C' : 'D')))));
+}
+
+function format_nilai(mixed $nilai): string
+{
+    if ($nilai === null || $nilai === '') {
+        return '-';
+    }
+
+    return rtrim(rtrim(number_format((float) $nilai, 2, '.', ''), '0'), '.');
 }
 
 
