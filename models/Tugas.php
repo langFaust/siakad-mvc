@@ -79,23 +79,8 @@ class Tugas extends Model
         }
 
         $taskIds = array_map(static fn (array $task): int => (int) $task['id'], $tasks);
-        $taskPlaceholders = implode(',', array_fill(0, count($taskIds), '?'));
-        $nisPlaceholders = implode(',', array_fill(0, count($nisList), '?'));
 
-        $rows = Database::fetchAll(
-            'SELECT tugas_id, nis, nilai
-             FROM nilai_tugas
-             WHERE tugas_id IN (' . $taskPlaceholders . ')
-               AND nis IN (' . $nisPlaceholders . ')',
-            array_merge($taskIds, array_values($nisList))
-        );
-
-        $result = [];
-        foreach ($rows as $row) {
-            $result[(string) $row['tugas_id']][(string) $row['nis']] = $row['nilai'];
-        }
-
-        return $result;
+        return NilaiTugas::scoresForTasks($taskIds, $nisList);
     }
 
     public static function detail(int $id): ?array

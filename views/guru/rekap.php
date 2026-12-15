@@ -10,21 +10,13 @@
 </div>
 
 <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
-    <form method="get" action="<?= e(url('guru/nilai/rekap')) ?>" class="grid gap-4 p-5 sm:grid-cols-4 sm:items-end">
+    <form method="get" action="<?= e(url('guru/nilai/rekap')) ?>" class="grid gap-4 p-5 sm:grid-cols-3 sm:items-end">
         <div class="sm:col-span-2">
             <label class="mb-1.5 block text-sm font-medium text-primary-900" for="jadwal">Mata Pelajaran</label>
             <select class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-primary-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" id="jadwal" name="jadwal" required>
                 <option value="">-- Pilih jadwal --</option>
                 <?php foreach ($jadwalOptions as $id => $label): ?>
                     <option value="<?= (int) $id ?>" <?= selected_if($selectedId, $id) ?>><?= e($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div>
-            <label class="mb-1.5 block text-sm font-medium text-primary-900" for="semester">Semester Penilaian</label>
-            <select class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-primary-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" id="semester" name="semester" required>
-                <?php foreach ($semesterOptions as $kode => $nama): ?>
-                    <option value="<?= e($kode) ?>" <?= selected_if($selectedSemester, $kode) ?>><?= e($nama) ?></option>
                 <?php endforeach; ?>
             </select>
         </div>
@@ -44,7 +36,7 @@
 
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
-            <div><p class="text-sm font-semibold text-primary-900"><?= e($selectedJadwal['nama_mapel'] ?? '-') ?> &middot; <?= e($selectedJadwal['nama_kelas'] ?? '-') ?></p><p class="mt-1 text-xs text-gray-500"><?= e($semesterOptions[$selectedSemester] ?? '-') ?> &middot; <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p></div>
+            <div><p class="text-sm font-semibold text-primary-900"><?= e($selectedJadwal['nama_mapel'] ?? '-') ?> &middot; <?= e($selectedJadwal['nama_kelas'] ?? '-') ?></p><p class="mt-1 text-xs text-gray-500">Tahun Ajaran <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p></div>
             <span class="text-xs text-gray-500">Bobot <?= e((string) $bobot['tugas']) ?>% / <?= e((string) $bobot['uts']) ?>% / <?= e((string) $bobot['uas']) ?>%</span>
         </div>
         <div class="overflow-x-auto">
@@ -77,7 +69,7 @@
                         <td class="px-5 py-3.5 text-center font-semibold"><?= $akhir === null ? '-' : e((string) $akhir) ?></td>
                         <td class="px-5 py-3.5 text-center font-semibold"><?= e(predikat($akhir)) ?></td>
                         <td class="px-5 py-3.5 text-center"><?php if ($akhir === null): ?><span>Belum lengkap</span><?php else: ?><span>Lengkap</span><?php endif; ?></td>
-                        <td class="px-5 py-3.5 text-center"><a class="text-xs font-semibold text-primary-700 " href="<?= e(url('guru/nilai?jadwal=' . $selectedId . '&semester=' . rawurlencode($selectedSemester) . '&q=' . rawurlencode((string) $item['nis']))) ?>">Edit</a></td>
+                        <td class="px-5 py-3.5 text-center"><a class="text-xs font-semibold text-primary-700 " href="<?= e(url('guru/nilai?jadwal=' . $selectedId . '&q=' . rawurlencode((string) $item['nis']))) ?>">Edit</a></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

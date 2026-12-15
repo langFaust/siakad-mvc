@@ -49,16 +49,6 @@ $labelClass = 'mb-1.5 block text-sm font-medium text-primary-900';
         </div>
 
         <div>
-            <label class="<?= $labelClass ?>" for="kode_semester">Semester <span class="text-red-500">*</span></label>
-            <select class="<?= $inputClass ?>" id="kode_semester" name="kode_semester" required>
-                <option value="">-- Pilih semester --</option>
-                <?php foreach ($semesterOptions as $kode => $nama): ?>
-                    <option value="<?= e($kode) ?>" <?= selected_if($old['kode_semester'] ?? '', $kode) ?>><?= e($nama) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-
-        <div>
             <label class="<?= $labelClass ?>" for="tanggal_diberikan">Tanggal Diberikan <span class="text-red-500">*</span></label>
             <input type="date" class="<?= $inputClass ?>" id="tanggal_diberikan" name="tanggal_diberikan" value="<?= e($old['tanggal_diberikan'] ?? $defaultMulai) ?>" required>
         </div>

@@ -18,7 +18,7 @@ foreach ($siswa as $row) {
         $raporLengkap++;
     }
 }
-$tabQuery = 'jadwal=' . (int) $selectedId . '&semester=' . rawurlencode($selectedSemester);
+$tabQuery = 'jadwal=' . (int) $selectedId;
 $harianUrl = url('guru/nilai?tab=harian&' . $tabQuery);
 $raporUrl = url('guru/nilai?tab=rapor&' . $tabQuery);
 ?>
@@ -49,7 +49,7 @@ $raporUrl = url('guru/nilai?tab=rapor&' . $tabQuery);
     <div class="flex items-center gap-2 border-b border-gray-200 px-5 py-4 text-sm font-semibold text-primary-900">
         <i class="fa-solid fa-filter text-xs text-gray-400"></i> Pilih Kelas & Mata Pelajaran
     </div>
-    <form method="get" action="<?= e(url('guru/nilai')) ?>" class="grid gap-4 p-5 sm:grid-cols-4 sm:items-end">
+    <form method="get" action="<?= e(url('guru/nilai')) ?>" class="grid gap-4 p-5 sm:grid-cols-3 sm:items-end">
         <div class="sm:col-span-2">
             <label class="<?= $labelClass ?>" for="jadwal">Kelas & Mata Pelajaran</label>
             <select class="<?= $inputClass ?>" id="jadwal" name="jadwal" required>
@@ -60,14 +60,6 @@ $raporUrl = url('guru/nilai?tab=rapor&' . $tabQuery);
             </select>
         </div>
         <input type="hidden" name="tab" value="<?= e($tab) ?>">
-        <div>
-            <label class="<?= $labelClass ?>" for="semester">Semester Penilaian</label>
-            <select class="<?= $inputClass ?>" id="semester" name="semester" required>
-                <?php foreach ($semesterOptions as $kode => $nama): ?>
-                    <option value="<?= e($kode) ?>" <?= selected_if($selectedSemester, $kode) ?>><?= e($nama) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
         <button class="inline-flex h-[42px] items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white" type="submit">
             <i class="fa-solid fa-magnifying-glass text-xs"></i> Tampilkan
         </button>
@@ -101,11 +93,10 @@ $raporUrl = url('guru/nilai?tab=rapor&' . $tabQuery);
     <form method="post" action="<?= e(url('guru/nilai/simpan')) ?>" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
         <?= csrf_field() ?>
         <input type="hidden" name="jadwal_id" value="<?= (int) $selectedJadwal['id'] ?>">
-        <input type="hidden" name="kode_semester" value="<?= e($selectedSemester) ?>">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
             <div>
                 <p class="text-sm font-semibold text-primary-900"><?= e($selectedJadwal['nama_mapel'] ?? '-') ?> &middot; <?= e($selectedJadwal['nama_kelas'] ?? '-') ?></p>
-                <p class="mt-1 text-xs text-gray-500"><?= e($semesterOptions[$selectedSemester] ?? '-') ?> &middot; <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p>
+                <p class="mt-1 text-xs text-gray-500">Tahun Ajaran <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p>
             </div>
             <span class="text-xs text-gray-500">Nilai harian diambil dari tugas siswa.</span>
         </div>
@@ -188,12 +179,11 @@ $raporUrl = url('guru/nilai?tab=rapor&' . $tabQuery);
         <form method="post" action="<?= e(url('guru/nilai/simpan')) ?>" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-card">
             <?= csrf_field() ?>
             <input type="hidden" name="jadwal_id" value="<?= (int) $selectedJadwal['id'] ?>">
-            <input type="hidden" name="kode_semester" value="<?= e($selectedSemester) ?>">
             <input type="hidden" name="tab" value="rapor">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
                 <div>
                     <p class="text-sm font-semibold text-primary-900"><?= e($selectedJadwal['nama_mapel'] ?? '-') ?> &middot; <?= e($selectedJadwal['nama_kelas'] ?? '-') ?></p>
-                    <p class="mt-1 text-xs text-gray-500"><?= e($semesterOptions[$selectedSemester] ?? '-') ?> &middot; <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p>
+                    <p class="mt-1 text-xs text-gray-500">Tahun Ajaran <?= e(($selectedJadwal['tahun_mulai'] ?? '') . '/' . ($selectedJadwal['tahun_selesai'] ?? '')) ?></p>
                 </div>
                 <span class="text-xs text-gray-500">Bobot akhir: Tugas <?= e((string) $bobot['tugas']) ?>% &middot; UTS <?= e((string) $bobot['uts']) ?>% &middot; UAS <?= e((string) $bobot['uas']) ?>% &middot; Nilai valid: 0-100</span>
             </div>

@@ -205,14 +205,7 @@ class Nilai extends Model
 
     public static function upsertTaskScore(int $tugasId, string $nis, ?float $nilai): void
     {
-        $now = date('Y-m-d H:i:s');
-
-        Database::execute(
-            'INSERT INTO nilai_tugas (tugas_id, nis, nilai, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE nilai = VALUES(nilai), updated_at = VALUES(updated_at)',
-            [$tugasId, $nis, $nilai, $now, $now]
-        );
+        NilaiTugas::upsert($tugasId, $nis, $nilai);
     }
 
 
