@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "description": "Build pipeline Tailwind CSS untuk SIAKAD MVC",
   "scripts": {
-    "build:css": "tailwindcss -i ./resources/css/tailwind.css -o ./public/assets/css/tailwind.css --minify",
-    "watch:css": "tailwindcss -i ./resources/css/tailwind.css -o ./public/assets/css/tailwind.css --watch"
+    "build:css": "tailwindcss -i ./assets/css/tailwind-source.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/tailwind-source.css -o ./assets/css/tailwind.css --watch"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

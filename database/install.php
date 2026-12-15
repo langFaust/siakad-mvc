@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 
 
-$config = require __DIR__ . '/../app/config/config.php';
-$db = $config['database'];
+$db = require __DIR__ . '/../config/database.php';
 
 $isCli = PHP_SAPI === 'cli';
 
@@ -62,7 +61,7 @@ try {
         echo $message;
     } else {
         echo '<pre style="font-family: monospace; font-size: 14px;">' . htmlspecialchars($message) . '</pre>';
-        echo '<p><a href="../public/">Buka aplikasi</a></p>';
+        echo '<p><a href="../index.php">Buka aplikasi</a></p>';
     }
 } catch (Throwable $exception) {
     $message = 'Instalasi gagal: ' . $exception->getMessage();

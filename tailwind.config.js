@@ -1,9 +1,9 @@
 
 module.exports = {
   content: [
-    './app/views/**/*.php',
-    './app/core/helpers.php',
-    './public/assets/js/**/*.js',
+    './views/**/*.php',
+    './core/**/*.php',
+    './assets/js/**/*.js',
   ],
   safelist: [
     {

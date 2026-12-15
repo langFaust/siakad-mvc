@@ -24,6 +24,7 @@ DROP TABLE IF EXISTS `guru`;
 DROP TABLE IF EXISTS `jurusan`;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
 CREATE TABLE `jurusan` (
     `kode_jurusan` VARCHAR(20) NOT NULL,
     `nama_jurusan` VARCHAR(255) NOT NULL,
@@ -38,6 +39,7 @@ CREATE TABLE `guru` (
     PRIMARY KEY (`kode_guru`),
     UNIQUE KEY `guru_nip_unique` (`nip`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `kelas` (
     `kode_kelas` VARCHAR(20) NOT NULL,
     `nama_kelas` VARCHAR(255) NOT NULL,
@@ -50,6 +52,7 @@ CREATE TABLE `kelas` (
     CONSTRAINT `kelas_kode_jurusan_foreign` FOREIGN KEY (`kode_jurusan`) REFERENCES `jurusan` (`kode_jurusan`) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT `kelas_kode_guru_foreign` FOREIGN KEY (`kode_guru`) REFERENCES `guru` (`kode_guru`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `siswa` (
     `nis` VARCHAR(17) NOT NULL,
     `nama` VARCHAR(255) NOT NULL,
@@ -63,22 +66,26 @@ CREATE TABLE `siswa` (
     KEY `siswa_kode_kelas_foreign` (`kode_kelas`),
     CONSTRAINT `siswa_kode_kelas_foreign` FOREIGN KEY (`kode_kelas`) REFERENCES `kelas` (`kode_kelas`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `mata_pelajaran` (
     `kode_mapel` VARCHAR(20) NOT NULL,
     `nama_mapel` VARCHAR(255) NOT NULL,
     PRIMARY KEY (`kode_mapel`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `semester` (
     `kode_semester` VARCHAR(20) NOT NULL,
     `nama_semester` VARCHAR(255) NOT NULL,
     PRIMARY KEY (`kode_semester`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `tahun_ajaran` (
     `kode_tahun_ajaran` VARCHAR(20) NOT NULL,
     `tahun_mulai` VARCHAR(255) NOT NULL,
     `tahun_selesai` VARCHAR(255) NOT NULL,
     PRIMARY KEY (`kode_tahun_ajaran`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `jadwal` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `kode_mapel` VARCHAR(20) NOT NULL,
